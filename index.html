@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Present Perfect Irregular Verbs Challenge</title>
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --success: #00b894;
+            --error: #d63031;
+            --bg: #f0f3f5;
+            --card: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { background-color: var(--bg); color: #2d3436; line-height: 1.6; padding: 20px; }
+
+        .container { max-width: 800px; margin: 0 auto; }
+
+        header { text-align: center; margin-bottom: 30px; }
+        h1 { color: var(--primary); font-size: 2rem; margin-bottom: 5px; }
+        p.subtitle { color: #636e72; font-size: 1.1rem; }
+
+        .grammar-tip {
+            background: #ffeaa7;
+            border-left: 5px solid #fdcb6e;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .exercise-card {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h2 { color: var(--primary); margin-bottom: 20px; font-size: 1.4rem; display: flex; align-items: center; gap: 10px; }
+
+        /* Grid for Part 1 */
+        .verb-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .verb-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            transition: transform 0.2s;
+        }
+
+        .verb-item label { font-weight: bold; color: #636e72; font-size: 0.9rem; }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 8px 12px;
+            border: 2px solid #dfe6e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus { border-color: var(--primary); }
+        input.correct { border-color: var(--success); background-color: #dff9fb; }
+        input.wrong { border-color: var(--error); background-color: #ff767533; }
+
+        /* Sentences for Part 2 & 3 */
+        .sentence-list { display: flex; flex-direction: column; gap: 15px; }
+        
+        .sentence {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .sentence-num {
+            background: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .feedback-msg {
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 5px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .feedback-msg.show { opacity: 1; }
+        .feedback-msg.correct { color: var(--success); }
+        .feedback-msg.wrong { color: var(--error); }
+
+        /* Controls */
+        .controls { text-align: center; margin-top: 30px; }
+        
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3);
+        }
+
+        button:hover { transform: translateY(-2px); background: #5849be; }
+        button:active { transform: translateY(0); }
+
+        .score-board {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 600px) {
+            .verb-grid { grid-template-columns: 1fr 1fr; }
+            h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🚀 Irregular Verb Challenge</h1>
+        <p class="subtitle">Master the Present Perfect with 18 Key Verbs</p>
+    </header>
+
+    <div class="grammar-tip">
+        💡 <strong>Remember:</strong> Present Perfect = <code>have / has</code> + <strong>Past Participle</strong><br>
+        Example: I <em>have eaten</em>. She <em>has written</em>.
+    </div>
+
+    <!-- PART 1: Past Participle Drill -->
+    <div class="exercise-card">
+        <h2>1️⃣ What's the Past Participle?</h2>
+        <div class="verb-grid" id="part1">
+            <!-- Generated by JS -->
+        </div>
+    </div>
+
+    <!-- PART 2: Sentence Completion -->
+    <div class="exercise-card">
+        <h2>2️⃣ Complete the Sentences</h2>
+        <p style="margin-bottom:15px; color:#636e72;">Type the correct form of the verb in parentheses.</p>
+        <div class="sentence-list" id="part2">
+            <!-- Generated by JS -->
+        </div>
+    </div>
+
+    <!-- PART 3: For vs Since -->
+    <div class="exercise-card">
+        <h2>3️⃣ For or Since?</h2>
+        <div class="sentence-list" id="part3">
+            <!-- Generated by JS -->
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="checkAllAnswers()">✅ Check My Answers</button>
+        <div id="scoreBoard" class="score-board"></div>
+    </div>
+</div>
+
+<script>
+    // DATA CONFIGURATION
+    const verbs = [
+        { base: "Be", pp: "been" },
+        { base: "Come", pp: "come" },
+        { base: "Eat", pp: "eaten" },
+        { base: "Go", pp: "gone" },
+        { base: "Meet", pp: "met" },
+        { base: "Swim", pp: "swum" },
+        { base: "Write", pp: "written" },
+        { base: "Break", pp: "broken" },
+        { base: "Do", pp: "done" },
+        { base: "Fly", pp: "flown" },
+        { base: "Have", pp: "had" },
+        { base: "Ride", pp: "ridden" },
+        { base: "Take", pp: "taken" },
+        { base: "Buy", pp: "bought" },
+        { base: "Drink", pp: "drunk" },
+        { base: "Get", pp: "got" },
+        { base: "Make", pp: "made" },
+        { base: "Win", pp: "won" }
+    ];
+
+    const sentences = [
+        { pre: "She has", post: "a delicious cake.", answer: "eaten", hint: "(eat)" },
+        { pre: "We have", post: "to Japan twice.", answer: "been", hint: "(be)" },
+        { pre: "He has", post: "his leg while skiing.", answer: "broken", hint: "(break)" },
+        { pre: "They have", post: "the championship!", answer: "won", hint: "(win)" },
+        { pre: "I have never", post: "sushi before.", answer: "eaten", hint: "(eat)" },
+        { pre: "Has she", post: "her homework yet?", answer: "done", hint: "(do)" },
+        { pre: "My dad has", post: "a new car.", answer: "bought", hint: "(buy)" },
+        { pre: "The bird has", post: "away.", answer: "flown", hint: "(fly)" }
+    ];
+
+    const forSince = [
+        { pre: "I have lived here", post: "2019.", answer: "since" },
+        { pre: "She has played piano", post: "five years.", answer: "for" },
+        { pre: "We haven't met", post: "last summer.", answer: "since" },
+        { pre: "He has been sick", post: "a week.", answer: "for" }
+    ];
+
+    // RENDER FUNCTIONS
+    function renderPart1() {
+        const container = document.getElementById('part1');
+        verbs.forEach((v, i) => {
+            container.innerHTML += `
+                <div class="verb-item">
+                    <label>${v.base}</label>
+                    <input type="text" data-answer="${v.pp}" placeholder="Past participle..." autocomplete="off">
+                    <span class="feedback-msg"></span>
+                </div>
+            `;
+        });
+    }
+
+    function renderPart2() {
+        const container = document.getElementById('part2');
+        sentences.forEach((s, i) => {
+            container.innerHTML += `
+                <div class="sentence">
+                    <span class="sentence-num">${i + 1}</span>
+                    <span>${s.pre}</span>
+                    <input type="text" data-answer="${s.answer}" style="width:120px;" autocomplete="off">
+                    <span>${s.post} <small style="color:#b2bec3">${s.hint}</small></span>
+                    <span class="feedback-msg"></span>
+                </div>
+            `;
+        });
+    }
+
+    function renderPart3() {
+        const container = document.getElementById('part3');
+        forSince.forEach((s, i) => {
+            container.innerHTML += `
+                <div class="sentence">
+                    <span class="sentence-num">${sentences.length + i + 1}</span>
+                    <span>${s.pre}</span>
+                    <input type="text" data-answer="${s.answer}" style="width:90px;" placeholder="?" autocomplete="off">
+                    <span>${s.post}</span>
+                    <span class="feedback-msg"></span>
+                </div>
+            `;
+        });
+    }
+
+    // CHECKING LOGIC
+    function checkAllAnswers() {
+        let total = 0;
+        let correct = 0;
+
+        document.querySelectorAll('input[data-answer]').forEach(input => {
+            total++;
+            const userVal = input.value.trim().toLowerCase();
+            const correctVal = input.dataset.answer.toLowerCase();
+            const feedback = input.parentElement.querySelector('.feedback-msg');
+            
+            input.classList.remove('correct', 'wrong');
+            feedback.classList.remove('show', 'correct', 'wrong');
+
+            if (userVal === correctVal) {
+                correct++;
+                input.classList.add('correct');
+                feedback.textContent = "✓ Correct!";
+                feedback.classList.add('show', 'correct');
+            } else {
+                input.classList.add('wrong');
+                feedback.textContent = `✗ Answer: ${correctVal}`;
+                feedback.classList.add('show', 'wrong');
+            }
+        });
+
+        const board = document.getElementById('scoreBoard');
+        const percentage = Math.round((correct / total) * 100);
+        
+        let msg = "";
+        let bg = "";
+        if (percentage === 100) { msg = "🏆 PERFECT SCORE! You're a grammar master!"; bg = "#dff9fb"; }
+        else if (percentage >= 80) { msg = "🌟 Amazing work! Almost perfect!"; bg = "#ffeaa7"; }
+        else if (percentage >= 60) { msg = "👍 Good job! Keep practicing!"; bg = "#fab1a0"; }
+        else { msg = "💪 Don't give up! Try again!"; bg = "#ff767533"; }
+
+        board.style.display = "block";
+        board.style.background = bg;
+        board.innerHTML = `${msg}<br><span style="font-size:1rem; font-weight:normal;">You got ${correct} out of ${total} correct (${percentage}%)</span>`;
+        board.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Initialize
+    renderPart1();
+    renderPart2();
+    renderPart3();
+</script>
+
+</body>
+</html>
